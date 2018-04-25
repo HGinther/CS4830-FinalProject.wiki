@@ -1,3 +1,4 @@
+## ALL Member info based on id
 ```
 %%sql
 SELECT 
@@ -23,4 +24,63 @@ WHERE
     M.student_id = 1 AND /* Sub in student id where number is */
     M.status = MS.status_id
 ;
+```
+
+## memberDues for member based on id
+```
+%%sql
+SELECT 
+    MD.amount_owed,
+    MD.amount_paid,
+    MD.payment_method,
+    MD.notes
+FROM 
+    member M
+    LEFT JOIN memberDues MD ON M.student_id = MD.student_id
+WHERE
+    M.student_id = 1
+;
+```
+
+## member_paymentPlan for member based on id
+```
+%%sql
+SELECT 
+    DPP.last_amount_paid,
+    DPP.last_payment_date,
+    DPP.next_amount_due,
+    DPP.next_payment_date
+FROM 
+    member M,
+    memberDues MD
+    LEFT JOIN dues_paymentPlan DPP ON MD.dues_id = DPP.dues_id
+WHERE
+    M.student_id = 81 AND
+    M.student_id = MD.student_id
+;
+```
+
+## All member points based on id
+```
+```
+
+## All member emergency contact info
+```
+%%sql
+SELECT 
+    *
+FROM
+    member M,
+    LEFT JOIN emergencyContact EC ON M.student_id = EC.student_id
+WHERE
+    M.student_id = 100
+;
+```
+
+## All merch orders for member based on id
+```
+```
+
+## All sports teams for member based on id
+```
 ```
