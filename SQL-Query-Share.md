@@ -112,5 +112,52 @@ WHERE
 ```
 
 ## All sports teams for member based on id
+#### Active sports teams by member based on id
 ```
+%%sql
+SELECT 
+    RS.sport_name,
+    RST.team_name,
+    RST.day_of_week,
+    RS.semester,
+    RS.start_date,
+    RS.end_date,
+    current_date
+FROM
+    member M,
+    team_roster TR,
+    recSports_teams RST,
+    recSports RS
+WHERE
+    M.student_id = 1 AND
+    M.student_id = TR.student_id AND
+    TR.team_id = RST.team_id AND 
+    RST.sport_id = RS.sport_id AND
+    RS.end_date >= current_date
+;
+```
+
+#### Old sports teams by member based on id
+```
+%%sql
+SELECT 
+    RS.sport_name,
+    RST.team_name,
+    RST.day_of_week,
+    RS.semester,
+    RS.start_date,
+    RS.end_date,
+    current_date
+FROM
+    member M,
+    team_roster TR,
+    recSports_teams RST,
+    recSports RS
+WHERE
+    M.student_id = 1 AND
+    M.student_id = TR.student_id AND
+    TR.team_id = RST.team_id AND 
+    RST.sport_id = RS.sport_id AND
+    RS.end_date <= current_date
+;
 ```
