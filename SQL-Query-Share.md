@@ -68,9 +68,23 @@ WHERE
 ```
 %%sql
 SELECT 
-    *
+    EC.last_name,
+    EC.first_name,
+    EC.email_address,
+    EC.phone_number,
+    EC.backup_phone_number,
+    EC.street_address,
+    EC.city,
+    EC.state,
+    EC.zip_code,
+    EC.primary_healthcare_provider,
+    EC.blood_type,
+    EC.medical_conditions,
+    EC.medical_conditions,
+    EC.medications,
+    EC.allergies
 FROM
-    member M,
+    member M
     LEFT JOIN emergencyContact EC ON M.student_id = EC.student_id
 WHERE
     M.student_id = 100
@@ -79,6 +93,7 @@ WHERE
 
 ## All merch orders for member based on id
 ```
+
 ```
 
 ## All sports teams for member based on id
