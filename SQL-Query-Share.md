@@ -62,6 +62,24 @@ WHERE
 
 ## All member points based on id
 ```
+%%sql
+SELECT 
+    PT.name AS point_type,
+    SUM(E.num_of_points) AS num_of_points,
+    COUNT(*) AS num_of_events_attended
+FROM
+    member M,
+    events E,
+    event_attendance EA,
+    point_type PT
+WHERE
+    M.student_id = 1 AND
+    M.student_id = EA.student_id AND
+    EA.event_id = E.event_id AND
+    E.point_type = PT.type_id
+GROUP BY
+    E.point_type, PT.name
+;
 ```
 
 ## All member emergency contact info
