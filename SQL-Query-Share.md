@@ -179,3 +179,19 @@ WHERE
     RS.end_date <= current_date
 ;
 ```
+
+## Roster Page Query
+#### Grab all members and basic contact information
+```
+%%sql
+SELECT 
+    M.pawprint,
+    M.first_name,
+    M.last_name,
+    MC.email_address,
+    MC.phone_number
+FROM 
+    member M
+    LEFT JOIN member_contact MC ON M.student_id = MC.student_id
+;
+```
