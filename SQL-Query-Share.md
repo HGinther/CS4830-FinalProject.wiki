@@ -93,7 +93,22 @@ WHERE
 
 ## All merch orders for member based on id
 ```
-
+%%sql
+SELECT 
+    MCH.item_name,
+    MCH.price,
+    MO.quantity,
+    (MCH.price * MO.quantity) AS total_amount_due,
+    MO.payment_due_date,
+    MO.delivery_date
+FROM 
+    member M
+    LEFT JOIN merch_order MO ON M.student_id = MO.student_id
+    LEFT JOIN merch MCH ON MO.merch_id = MCH.merch_id
+WHERE 
+    M.student_id = 1 AND 
+    MO.completed = false
+;
 ```
 
 ## All sports teams for member based on id
