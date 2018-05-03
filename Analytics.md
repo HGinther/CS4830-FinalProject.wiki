@@ -52,3 +52,14 @@ WHERE
     B.semester = 'Fall' AND /* Input field */
     B.item_type = 1
 ```
+
+## Number of Active, Inactive, Nationally Inactive, Alumni members (bar graph)
+```sql
+SELECT 
+    *
+FROM
+    (SELECT COUNT(*) AS active_count FROM member M WHERE M.status = 1) AS A,
+    (SELECT COUNT(*) AS inactive_count FROM member M WHERE M.status = 2) AS I,
+    (SELECT COUNT(*) AS nat_inactive_count FROM member M WHERE M.status = 3) AS NI,
+    (SELECT COUNT(*) AS alumni_count FROM member M WHERE M.status = 4) AS AL
+```
