@@ -88,7 +88,6 @@ ORDER BY
 
 ## Most popular merch items by number of orders (top 5?) (bar graph)
 ```sql
-%%sql
 SELECT
     M.item_name,
     M.price,
