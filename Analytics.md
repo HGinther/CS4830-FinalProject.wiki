@@ -55,11 +55,16 @@ WHERE
 
 ## Number of Active, Inactive, Nationally Inactive, Alumni members (bar graph)
 ```sql
-SELECT 
-    *
-FROM
-    (SELECT COUNT(*) AS active_count FROM member M WHERE M.status = 1) AS A,
-    (SELECT COUNT(*) AS inactive_count FROM member M WHERE M.status = 2) AS I,
-    (SELECT COUNT(*) AS nat_inactive_count FROM member M WHERE M.status = 3) AS NI,
-    (SELECT COUNT(*) AS alumni_count FROM member M WHERE M.status = 4) AS AL
+SELECT
+    MS.status_name,
+    COUNT(M.status) 
+FROM 
+    member M,
+    member_status MS
+WHERE
+    MS.status_id = M.status
+GROUP BY
+    M.status, MS.status_name
+ORDER BY
+    MS.status_name
 ```
