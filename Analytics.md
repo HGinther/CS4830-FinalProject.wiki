@@ -112,3 +112,26 @@ JOIN (
 ) AS SUB ON SUB.merch_id = M.merch_id
 LIMIT(5) /* Could insert any number (possibly make this selectable) */
 ```
+
+## Averages of Yes, No, Abstain in votingResults (round 1, 2, 3, or all) (line/pie chart)
+### Average of each round
+```sql
+SELECT
+    roundNum,
+    TRUNC(AVG(yes), 2) AS avg_yes,
+    TRUNC(AVG(no), 2) AS avg_no,
+    TRUNC(AVG(abstain), 2) AS avg_abstain
+FROM 
+    votingResults VR
+GROUP BY
+    VR.roundNum
+```
+### Average of all rounds
+```sql
+SELECT
+    TRUNC(AVG(yes), 2) AS avg_yes,
+    TRUNC(AVG(no), 2) AS avg_no,
+    TRUNC(AVG(abstain), 2) AS avg_abstain
+FROM
+    votingResults VR
+```
