@@ -68,3 +68,20 @@ GROUP BY
 ORDER BY
     MS.status_name
 ```
+
+## Number of each Event DAS/fellowshipt/etc. (bar graph)
+```sql
+SELECT
+    P.name,
+    COUNT(*) 
+FROM 
+    events E,
+    point_type P
+WHERE
+    E.point_type = P.type_id
+GROUP BY
+    E.point_type, P.name
+ORDER BY
+    /*COUNT(*) DESC*/
+    P.name
+```
