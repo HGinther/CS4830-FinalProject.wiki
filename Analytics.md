@@ -85,3 +85,31 @@ ORDER BY
     /*COUNT(*) DESC*/
     P.name
 ```
+
+## Most popular merch items by number of orders (top 5?) (bar graph)
+```sql
+%%sql
+SELECT
+    M.item_name,
+    M.price,
+    M.semester,
+    M.year,
+    count
+FROM
+    merch M
+JOIN (
+    SELECT
+        MO.merch_id,
+        COUNT(*)
+    FROM
+        merch_order MO,
+        merch M
+    WHERE
+        M.merch_id = MO.merch_id
+    GROUP BY
+        MO.merch_id
+    ORDER BY
+        COUNT(*) DESC
+) AS SUB ON SUB.merch_id = M.merch_id
+LIMIT(5) /* Could insert any number (possibly make this selectable) */
+```
