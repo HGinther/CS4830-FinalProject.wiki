@@ -1,4 +1,4 @@
-## ALL Member info based on id
+## 1. ALL Member info based on id
 ```
 %%sql
 SELECT 
@@ -26,7 +26,7 @@ WHERE
 ;
 ```
 
-## memberDues for member based on id
+## 2. memberDues for member based on id
 ```
 %%sql
 SELECT 
@@ -42,7 +42,7 @@ WHERE
 ;
 ```
 
-## member_paymentPlan for member based on id
+## 3. member_paymentPlan for member based on id
 ```
 %%sql
 SELECT 
@@ -60,7 +60,7 @@ WHERE
 ;
 ```
 
-## All member points based on id
+## 4. All member points based on id
 ```
 %%sql
 SELECT 
@@ -82,7 +82,7 @@ GROUP BY
 ;
 ```
 
-## All member emergency contact info
+## 5. All member emergency contact info
 ```
 %%sql
 SELECT 
@@ -109,7 +109,7 @@ WHERE
 ;
 ```
 
-## All merch orders for member based on id
+## 6. All merch orders for member based on id
 ```
 %%sql
 SELECT 
@@ -130,7 +130,7 @@ WHERE
 ```
 
 ## All sports teams for member based on id
-#### Active sports teams by member based on id
+#### 7. Active sports teams by member based on id
 ```
 %%sql
 SELECT 
@@ -155,7 +155,7 @@ WHERE
 ;
 ```
 
-#### Old sports teams by member based on id
+#### 8. Old sports teams by member based on id
 ```
 %%sql
 SELECT 
@@ -181,7 +181,7 @@ WHERE
 ```
 
 ## Roster Page Query
-#### Grab all members and basic contact information
+#### 9. Grab all members and basic contact information
 ```
 %%sql
 SELECT 
